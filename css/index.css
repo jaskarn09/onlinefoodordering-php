@@ -1,0 +1,1015 @@
+/* ===== Google Fonts ===== */
+@import url('https://fonts.googleapis.com/css?family=Source+Sans+Pro:200,300,400,600,700|Give+You+Glory');
+
+/* ===== General Styles ===== */
+body {
+font-family: 'Source Sans Pro', sans-serif;
+background-color: #fcfbf9;
+margin: 0;
+padding: 0;
+font-weight: 400;
+color: #222;
+line-height: 1.5;
+}
+
+a {
+text-decoration: none;
+color: inherit;
+transition: color 0.3s ease;
+}
+
+a:hover {
+color: #764ba2;
+}
+
+img {
+max-width: 100%;
+height: auto;
+display: block;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+background-color: #222;
+padding: 0.5rem 1rem;
+display: flex;
+align-items: center;
+justify-content: space-between;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+display: flex;
+align-items: center;
+font-size: 1.3rem;
+font-weight: 600;
+color: #fff;
+}
+
+.navbar-brand img {
+height: 28px;
+width: auto;
+margin-right: 10px;
+}
+
+.navbar-text {
+font-size: 1rem;
+color: #fff;
+margin-right: 1rem;
+}
+
+.navbar-toggler {
+border: none;
+background: none;
+font-size: 1.5rem;
+color: #fff;
+cursor: pointer;
+transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.navbar-toggler:hover {
+transform: scale(1.1);
+color: #764ba2;
+}
+
+/* ===== Hero Section ===== */
+.hero.bg-image {
+/* Fixed path - assumes CSS is in css/ folder and images are in images/ folder */
+background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('../images/img/pimg.jpg');
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+position: relative;
+padding: 80px 20px;
+text-align: center;
+color: #fff;
+overflow: hidden;
+min-height: 70vh;
+display: flex;
+align-items: center;
+}
+
+/* Fallback background in case local image fails */
+.hero.bg-image.fallback {
+background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Alternative: Use an online placeholder image as fallback */
+.hero.bg-image.online-fallback {
+background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+url('https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+}
+
+.hero:before {
+content: "";
+position: absolute;
+top: 0; 
+left: 0;
+right: 0; 
+bottom: 0;
+background: rgba(0,0,0,0.35);
+z-index: 0;
+}
+
+.hero-content {
+position: relative;
+z-index: 1;
+max-width: 1200px;
+margin: auto;
+width: 100%;
+}
+
+.hero h1 {
+font-size: clamp(2.5rem, 5vw, 3.5rem);
+margin-bottom: 40px;
+font-weight: 700;
+}
+
+/* ===== Steps Section ===== */
+.steps {
+display: flex;
+justify-content: center;
+align-items: center;
+flex-wrap: wrap;
+gap: 2rem;
+margin-top: 40px;
+}
+
+.step-item {
+text-align: center;
+color: #fff;
+max-width: 200px;
+position: relative;
+transition: transform 0.3s ease;
+}
+
+.step-item:hover {
+transform: translateY(-10px);
+}
+
+.step-item svg {
+width: 50px;
+height: 50px;
+margin-bottom: 15px;
+filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+transition: transform 0.3s ease;
+}
+
+.step-item:hover svg {
+transform: scale(1.1);
+}
+
+.step-item h4 {
+font-size: clamp(1rem, 2.5vw, 1.2rem);
+font-weight: 600;
+margin: 0;
+text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.step-item h4 span {
+color: #764ba2;
+font-weight: bold;
+}
+
+/* ===== Arrow Styles ===== */
+.arrow {
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.arrow-big {
+width: 60px;
+height: 30px;
+position: relative;
+display: flex;
+align-items: center;
+animation: pulse 2s infinite;
+}
+
+.arrow-big::before {
+content: '';
+width: 40px;
+height: 3px;
+background: #764ba2;
+position: relative;
+}
+
+.arrow-big::after {
+content: '';
+width: 0;
+height: 0;
+border-left: 15px solid #764ba2;
+border-top: 10px solid transparent;
+border-bottom: 10px solid transparent;
+margin-left: -2px;
+}
+
+.arrow-big-dotted {
+width: 60px;
+height: 30px;
+position: relative;
+display: flex;
+align-items: center;
+animation: pulse 2s infinite;
+}
+
+.arrow-big-dotted::before {
+content: '';
+width: 40px;
+height: 3px;
+background: repeating-linear-gradient(
+to right,
+#764ba2 0px,
+#764ba2 5px,
+transparent 5px,
+transparent 10px
+);
+position: relative;
+}
+
+.arrow-big-dotted::after {
+content: '';
+width: 0;
+height: 0;
+border-left: 15px solid #764ba2;
+border-top: 10px solid transparent;
+border-bottom: 10px solid transparent;
+margin-left: -2px;
+}
+
+@keyframes pulse {
+0%, 100% {
+opacity: 1;
+}
+50% {
+opacity: 0.7;
+}
+}
+
+/* ===== Responsive Styles ===== */
+@media (max-width: 768px) {
+.navbar {
+flex-direction: column;
+}
+
+.navbar-brand {
+margin-bottom: 0.5rem;
+}
+
+.navbar-text {
+margin-right: 0;
+}
+
+.hero {
+padding: 60px 15px;
+}
+
+.navbar-brand img {
+height: 24px;
+}
+
+.hero svg {
+width: 60px;
+height: 60px;
+}
+
+.steps {
+flex-direction: column;
+gap: 3rem;
+}
+
+.arrow {
+transform: rotate(90deg);
+}
+
+.step-item {
+max-width: 300px;
+}
+
+.step-item h4 {
+font-size: 1.1rem;
+}
+}
+
+/* ===== Container utility ===== */
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 15px;
+}
+
+/* ===== Popular Section Styles ===== */
+.popular {
+  padding: 60px 0;
+  background-color: #f8f9fa;
+}
+
+.popular .title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.popular .title h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+.popular .title .lead {
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 600px;
+  margin: 0 auto;
+  color: #666;
+}
+
+/* ===== Food Item Styles ===== */
+.food-item {
+  margin-bottom: 30px;
+  display: flex; /* Ensures equal height cards */
+}
+
+.food-item-wrap {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  display: flex;
+  flex-direction: column; /* Stack image and content vertically */
+}
+
+.food-item-wrap:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.figure-wrap {
+  height: 200px;
+  background-size: contain; /* Changed from cover to contain */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #f8f9fa; /* Added background color for letterboxing */
+  position: relative;
+  overflow: hidden;
+  margin: 10px; /* Added margin for uploaded images */
+  border-radius: 6px; /* Rounded corners for images */
+  flex-shrink: 0; /* Prevent shrinking */
+  border: 1px solid #e9ecef; /* Added subtle border */
+}
+
+.figure-wrap.bg-image {
+  background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+}
+
+/* For uploaded images - better visibility */
+.figure-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Changed from cover to contain */
+  object-position: center;
+  border-radius: 6px;
+  margin: 0; /* Reset margin for img tags */
+  background-color: #f8f9fa; /* Background for letterboxing */
+}
+
+.content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* Takes remaining space */
+  min-height: 0; /* Allow content to shrink if needed */
+}
+
+.content h5 {
+  margin: 0 0 10px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.content h5 a {
+  color: #333;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.content h5 a:hover {
+  color: #764ba2;
+}
+
+.product-name {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 15px; /* Fixed margin instead of auto */
+  line-height: 1.4;
+  flex: 1; /* Takes available space, pushing button to bottom */
+}
+
+.price-btn-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto; /* Pushes to bottom of container */
+  padding-top: 10px; /* Extra spacing from content */
+  border-top: 1px solid #f0f0f0; /* Subtle separator */
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 600;
+  color: #764ba2;
+  margin: 0;
+}
+
+.btn.theme-btn-dash {
+  background: #764ba2;
+  color: white;
+  padding: 10px 20px; /* Slightly larger padding */
+  border: none;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap; /* Prevent text wrapping */
+}
+
+.btn.theme-btn-dash:hover {
+  background: #5a3780;
+  color: white;
+  text-decoration: none;
+}
+
+/* ===== Grid System ===== */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
+}
+
+.col-xs-12 {
+  width: 100%;
+  padding: 0 15px;
+}
+
+.col-sm-6 {
+  width: 50%;
+  padding: 0 15px;
+}
+
+.col-md-4 {
+  width: 33.333%;
+  padding: 0 15px;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  .col-sm-6,
+  .col-md-4 {
+    width: 100%;
+  }
+
+  .popular .title h2 {
+    font-size: 28px;
+  }
+
+  .figure-wrap {
+    height: 180px; /* Slightly smaller on mobile */
+    margin: 8px; /* Smaller margin on mobile */
+  }
+
+  .price-btn-block {
+    flex-direction: row; /* Keep horizontal layout */
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn.theme-btn-dash {
+    text-align: center;
+    padding: 8px 16px; /* Smaller button on mobile */
+  }
+}
+
+@media (min-width: 769px) and (max-width: 992px) {
+  .col-md-4 {
+    width: 50%;
+  }
+}
+
+/* ===== Additional Image Styles for Better Visibility ===== */
+.figure-wrap[style*="background-image"] {
+  margin: 10px;
+  border-radius: 6px;
+  border: 1px solid #e9ecef; /* Subtle border for uploaded images */
+  background-size: contain !important; /* Force contain for background images */
+  background-color: #f8f9fa !important; /* Background color for letterboxing */
+}
+
+/* Alternative image display - if you want to try a different approach */
+.figure-wrap.full-image {
+  padding: 15px; /* Inner padding to create margin effect */
+  background-color: #fff;
+}
+
+.figure-wrap.full-image img,
+.figure-wrap.full-image [style*="background-image"] {
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Fallback for images without proper background */
+.figure-wrap:empty::before {
+  content: "No Image";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #999;
+  font-size: 14px;
+}
+
+/* ===== Error/No Content Messages ===== */
+.error-message, .no-dishes-message {
+text-align: center;
+padding: 40px 20px;
+color: #666;
+font-style: italic;
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 15px;
+}
+
+/* ===== Food Item Styles ===== */
+.food-item {
+margin-bottom: 30px;
+}
+
+.food-item-wrap {
+background: #fff;
+border-radius: 8px;
+overflow: hidden;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.food-item-wrap:hover {
+transform: translateY(-5px);
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.figure-wrap {
+height: 200px;
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+position: relative;
+overflow: hidden;
+}
+
+/* Default background for missing images */
+.figure-wrap.bg-image {
+background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.figure-wrap.bg-image::after {
+content: "🍽️";
+font-size: 48px;
+opacity: 0.5;
+}
+
+/* When image loads successfully, hide the placeholder */
+.figure-wrap.bg-image.loaded::after {
+display: none;
+}
+
+.content {
+padding: 20px;
+}
+
+.content h5 {
+margin: 0 0 10px 0;
+font-size: 18px;
+font-weight: 600;
+}
+
+.content h5 a {
+color: #333;
+text-decoration: none;
+transition: color 0.3s ease;
+}
+
+.content h5 a:hover {
+color: #764ba2;
+}
+
+.product-name {
+color: #666;
+font-size: 14px;
+margin-bottom: 15px;
+line-height: 1.4;
+}
+
+.price-btn-block {
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.price {
+font-size: 20px;
+font-weight: 600;
+color: #764ba2;
+}
+
+.btn.theme-btn-dash {
+background: #764ba2;
+color: white;
+padding: 8px 20px;
+border: none;
+border-radius: 4px;
+text-decoration: none;
+transition: background 0.3s ease;
+font-size: 14px;
+}
+
+.btn.theme-btn-dash:hover {
+background: #5a3780;
+color: white;
+}
+
+/* ===== Grid System ===== */
+.row {
+display: flex;
+flex-wrap: wrap;
+margin: 0 -15px;
+}
+
+.col-xs-12 {
+width: 100%;
+padding: 0 15px;
+}
+
+.col-sm-6 {
+width: 50%;
+padding: 0 15px;
+}
+
+.col-md-4 {
+width: 33.333%;
+padding: 0 15px;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+.col-sm-6, .col-md-4 {
+width: 100%;
+}
+
+.popular .title h2 {
+font-size: 28px;
+}
+
+.price-btn-block {
+flex-direction: column;
+gap: 10px;
+align-items: stretch;
+}
+
+.btn.theme-btn-dash {
+text-align: center;
+}
+}
+
+@media (min-width: 769px) and (max-width: 992px) {
+.col-md-4 {
+width: 50%;
+}
+}
+
+/* ===== Loading States ===== */
+.loading-placeholder {
+background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+background-size: 200% 100%;
+animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+0% {
+background-position: 200% 0;
+}
+100% {
+background-position: -200% 0;
+}
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 15px;
+}
+
+/* ===== Error Message Styles ===== */
+.error-message, .no-dishes-message {
+text-align: center;
+padding: 40px 20px;
+color: #666;
+font-style: italic;
+}
+/* ===== How It Works Section ===== */
+        .how-it-works {
+            background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+            padding: 60px 0 120px 0;
+            font-family: 'Source Sans Pro', sans-serif;
+            position: relative;
+            min-height: 600px;
+        }
+
+        .how-it-works .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .how-it-works .text-xs-center {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .how-it-works .section-title {
+            font-size: 36px;
+            font-weight: 300;
+            color: #f1f5f9;
+            margin-bottom: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .how-it-works-solution {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            flex-wrap: nowrap;
+        }
+
+        /* Connecting curved arrows */
+        .how-it-works-solution::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 28%;
+            width: 200px;
+            height: 80px;
+            border-top: 2px dotted rgba(255, 255, 255, 0.4);
+            border-radius: 50% 50% 0 0;
+            transform: rotate(-15deg);
+            z-index: 1;
+        }
+
+        .how-it-works-solution::after {
+            content: '';
+            position: absolute;
+            top: 60px;
+            right: 28%;
+            width: 200px;
+            height: 80px;
+            border-top: 2px dotted rgba(255, 255, 255, 0.4);
+            border-radius: 50% 50% 0 0;
+            transform: rotate(15deg);
+            z-index: 1;
+        }
+
+        /* Bootstrap column override */
+        .how-it-works-steps {
+            text-align: center;
+            flex: 0 0 33.33%;
+            position: relative;
+            padding: 0 15px;
+        }
+
+        /* Position the middle step lower */
+        .how-it-works-steps.col2 {
+            margin-top: 120px;
+        }
+
+        .how-it-works-wrap {
+            position: relative;
+            z-index: 2;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .how-it-works-steps .icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        /* Step numbers - purple badges */
+        .how-it-works-steps .icon::before {
+            content: attr(data-step);
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            width: 32px;
+            height: 32px;
+            background: #8b5cf6;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            border: 2px solid #334155;
+        }
+
+        /* Fixed SVG styling - removed fill property to let HTML fill work */
+        .how-it-works-steps .icon svg {
+            width: 50px;
+            height: 50px;
+            /* Removed fill property to let HTML fill="#FFF" work */
+        }
+
+        .how-it-works-steps h3 {
+            font-size: 22px;
+            font-weight: 400;
+            color: #f1f5f9;
+            margin-bottom: 15px;
+            letter-spacing: 0.3px;
+        }
+
+        .how-it-works-steps p {
+            font-size: 15px;
+            color: #cbd5e1;
+            line-height: 1.6;
+            max-width: 260px;
+            margin: 0 auto;
+        }
+
+        /* Pay info styling */
+        .pay-info {
+            font-size: 18px;
+            font-weight: 400;
+            margin-top: 60px;
+            color: #cbd5e1;
+            text-align: center;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 992px) {
+            .how-it-works-solution {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+            }
+            
+            .how-it-works-steps {
+                flex: none;
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .how-it-works-steps.col2 {
+                margin-top: 0;
+            }
+            
+            .how-it-works-solution::before,
+            .how-it-works-solution::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .how-it-works {
+                padding: 50px 0 100px 0;
+            }
+            
+            .how-it-works .section-title {
+                font-size: 28px;
+            }
+            
+            .how-it-works-steps .icon {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .how-it-works-steps .icon svg {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+/* =====featured-restaurants ===== */
+.featured-restaurants {
+padding: 40px 0;
+background-color: #f9f9f9;
+}
+
+.title-block h4 {
+font-size: 24px;
+font-weight: bold;
+color: #333;
+margin-bottom: 20px;
+}
+
+.restaurants-filter {
+margin-bottom: 20px;
+}
+
+.restaurants-filter nav ul {
+list-style: none;
+padding: 0;
+margin: 0;
+}
+
+.restaurants-filter nav ul li {
+display: inline-block;
+margin-right: 15px;
+}
+
+.restaurants-filter nav ul li a {
+text-decoration: none;
+color: #007bff;
+font-weight: 500;
+padding: 5px 10px;
+border-radius: 5px;
+transition: background-color 0.3s;
+}
+
+.restaurants-filter nav ul li a.selected,
+.restaurants-filter nav ul li a:hover {
+background-color: #007bff;
+color: #fff;
+}
+
+.restaurant-listing {
+display: flex;
+flex-wrap: wrap;
+}
+
+.single-restaurant {
+margin-bottom: 30px;
+background-color: #fff;
+border: 1px solid #ddd;
+border-radius: 5px;
+overflow: hidden;
+transition: transform 0.3s;
+}
+
+.single-restaurant:hover {
+transform: scale(1.02);
+}
+
+.restaurant-wrap {
+padding: 15px;
+}
+
+.restaurant-logo img {
+max-width: 100%;
+height: auto;
+border-radius: 5px;
+}
+
+h5 {
+font-size: 20px;
+margin: 10px 0;
+}
+
+h5 a {
+text-decoration: none;
+color: #333;
+}
+
+h5 a:hover {
+color: #007bff;
+}
+
+span {
+display: block;
+color: #777;
+font-size: 14px;
+}
