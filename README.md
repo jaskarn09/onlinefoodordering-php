@@ -1,23 +1,22 @@
-# Online-Food-Ordering-System-in-PHP
+# 🍔 Online-Food-Ordering-System-in-PHP
 
-### Available Features:
-
-<li> Online Food Preview
-<li> User Account Create
-<li> Food Order 
-<li> Food Order Manage
-<li> Admin Panel
-<li> Dashboard
-<li> User Management
-<li> Resturent Add
-<li> Resturent Management
-<li> Resturent Category Add
-<li> Catagory Management
-<li> Menus
-<li> Order
-<li> Order Management
-<li> Order and Delivary Management
-<li> Etc.
+## ✅ Available Features
+- Online Food Preview  
+- User Account Create  
+- Food Order  
+- Food Order Manage  
+- Admin Panel  
+- Dashboard  
+- User Management  
+- Restaurant Add  
+- Restaurant Management  
+- Restaurant Category Add  
+- Category Management  
+- Menus  
+- Order  
+- Order Management  
+- Order and Delivery Management  
+- Etc.  
 
 ### Instructions: How to Run?
 
@@ -31,3 +30,29 @@
 8.  After setting up all these, go to the URL “http://localhost/[ PROJECT_FOLDER_NAME ]/“ <br/>
 9.  All the login details are provided inside the project folder, check that out and enter them in order to use it. <br/>
 
+## Overview
+
+### 🏠 Home Page
+![Home Page](./ss/home.png)
+
+### 📝 Registration Page
+![Registration Page](./ss/registration.png)
+
+### 🍽️ Restaurants Page
+![Restaurants](./ss/restaurants.png)
+
+### ⭐ Featured Restaurants
+![Featured Restaurants](./ss/featured_restaurant.png)
+
+### 📌 Popular Dishes
+![Popular Dishes](./ss/popular_dishes.png)
+
+### 📖 How to Order
+![How to Order](./ss/how_to_order.png)
+
+### 🗄️ Database
+![Database](./ss/phpdatabase.png)
+
+💡 Note: You can edit or manage the database anytime from phpMyAdmin (http://localhost/phpmyadmin).
+
+enjoy:)
