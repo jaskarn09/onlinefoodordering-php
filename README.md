@@ -38,6 +38,59 @@ A complete web-based food ordering application built with PHP and MySQL. This sy
 
 ---
 
+## 📸 Screenshots
+
+### User Interface
+
+#### Home Page
+![Home Page](ss/home.png)
+
+#### Registration
+![Registration Page](ss/register.png)
+
+#### Login
+![Login Page](ss/login.png)
+
+#### Popular Dishes
+![Popular Dishes](ss/popular_dishes.png)
+
+#### Menu & Ordering
+![Menu Page](ss/menu.png)
+
+#### How to Order Guide
+![How to Order](ss/how_to_order.png)
+
+#### Dishes Display
+![Dishes Display](ss/dishes.png)
+
+### Admin Panel
+
+#### Dashboard
+![Admin Dashboard](ss/dashboard.png)
+
+#### Login Page
+![Admin Login](ss/admin_login.png)
+
+#### Add Restaurant
+![Add Restaurant](ss/add_restaurant.png)
+
+#### Manage Categories
+![Manage Categories](ss/admin_category.png)
+
+#### Manage Restaurants
+![Manage Restaurants](ss/admin_restaurant_view.png)
+
+#### User Management
+![User Management](ss/admin_userview.png)
+
+#### Order Overview
+![Order Overview](ss/admin_orderview.png)
+
+#### Database Management
+![phpMyAdmin Database](ss/phpdatabase.png)
+
+---
+
 ## 📂 Installation & Setup Guide
 
 ### Prerequisites
@@ -164,6 +217,7 @@ Or on Mac/Linux:
 ```
 your_project_folder/
 ├── DATABASE FILE/          # Contains the .sql database file
+├── ss/                     # Screenshots folder
 ├── index.php               # Home page
 ├── admin/                  # Admin panel files
 │   ├── dashboard.php
@@ -184,8 +238,8 @@ your_project_folder/
 
 ## 🖼️ Application Pages
 
-- **Home Page** (`home.png`) - Main landing page with navigation
-- **Registration Page** (`register.png`) - User account creation
+- **Home Page** - Main landing page with navigation
+- **Registration Page** - User account creation
 - **Restaurants Page** - Browse all available restaurants
 - **Featured Restaurants** - Highlighted restaurant listings
 - **Popular Dishes** - Trending food items across restaurants
