@@ -18,7 +18,9 @@ $row=mysqli_fetch_array($result);
 if(is_array($row))
 {
 $_SESSION["adm_id"] = $row['adm_id'];
-header("refresh:1;url=dashboard.php");
+header("Location: dashboard.php");
+exit();
+
 } 
 else
 {

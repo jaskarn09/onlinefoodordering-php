@@ -162,6 +162,23 @@ body {
     padding-top: 80px; /* Account for fixed header */
 }
 
+/* Ensure navbar displays correctly on this page (override commented global CSS) */
+.navbar-login {
+    padding: 0.6rem 0;
+}
+.navbar-login .navbar-brand img {
+    width: 60px !important;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.navbar-login .navbar-text {
+    margin-right: 0.5rem;
+    color: #fff;
+}
+.navbar-login .nav-link { color: #fff !important; }
+
+
 .background-container {
     background-image: url('images/img/pimg.jpg');
     background-size: cover;
@@ -439,8 +456,8 @@ body {
         <div class="d-flex align-items-center">
             <span class="navbar-text text-white me-2">Welcome too--></span>
             <a class="navbar-brand" href="index.php">
-                <img class="img-fluid rounded" src="images/logo.png" alt="Logo" 
-                     onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"%23fff\"><path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/></svg>'">
+                 <img class="img-fluid rounded" src="<?php echo htmlspecialchars(asset_path('images/logo.jpg')); ?>" alt="Logo" 
+                     onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"%23fff\"><path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/></svg>
             </a>
         </div>
         
@@ -590,7 +607,6 @@ body {
   </div>
 </div>
 
-<?php include "include/footer.php"; ?>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>

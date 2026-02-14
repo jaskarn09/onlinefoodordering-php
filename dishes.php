@@ -17,21 +17,11 @@ include_once 'product-action.php';
 <link rel="preload" href="images/img/restrrr.png" as="image">
 
 <!-- Bootstrap & Icons -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-
-<!-- Custom CSS -->
+<link href="css/style.css" rel="stylesheet">
+<link href="css/style.min.css" rel="stylesheet">
 <link href="css/index.css" rel="stylesheet">
-
 <style>
-/* === Enhanced Styles === */
-.stepper { 
-    font-weight: 600; 
-    display: flex; 
-    justify-content: space-between; 
-    margin-bottom: 30px; 
-    padding: 0 10px;
-}
+
 .step { 
     flex: 1; 
     text-align: center; 
@@ -75,7 +65,7 @@ include_once 'product-action.php';
         border-left-color: #007bff;
     }
     .step::after {
-        display: none; /* Remove connecting lines on mobile */
+        display: none;
     }
 }
 
@@ -312,42 +302,27 @@ include_once 'product-action.php';
 
 <body>
 
-<header id="header">
+<header class="header">
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-        <div class="d-flex align-items-center">
-            <span class="navbar-text text-white me-2">Welcome too--></span>
-            <a class="navbar-brand" href="index.php">
-                <img class="img-fluid rounded" src="images/logo.png" alt="Logo" style="width: 60px;" 
-                     loading="eager"
-                     onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"%23fff\"><path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/></svg>'">
-            </a>
-        </div>
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarCollapse" aria-controls="mainNavbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-text text-white">Welcome :></span>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
             <span class="navbar-toggler-icon"></span>
         </button>
-
-        <div class="collapse navbar-collapse justify-content-end" id="mainNavbarCollapse">
+        
+        <div class="collapse navbar-collapse justify-content-end" id="navMenu">
             <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.php">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="restaurants.php">Restaurants</a>
-                </li>
-
-                <?php
-                if (empty($_SESSION["user_id"])) { 
-                    echo '
+                <li class="nav-item"><a class="nav-link" href="index.php">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="restaurants.php">Restaurants</a></li>
+                
+                <?php if (empty($_SESSION["user_id"])): ?>
                     <li class="nav-item"><a class="nav-link" href="login.php">Login</a></li>
-                    <li class="nav-item"><a class="nav-link" href="registration.php">Register</a></li>';
-                } else {
-                    echo '
+                    <li class="nav-item"><a class="nav-link" href="registration.php">Register</a></li>
+                <?php else: ?>
                     <li class="nav-item"><a class="nav-link" href="your_orders.php">My Orders</a></li>
-                    <li class="nav-item"><a class="nav-link" href="logout.php">Logout</a></li>';
-                }
-                ?>
+                    <li class="nav-item"><a class="nav-link" href="logout.php">Logout</a></li>
+                <?php endif; ?>
             </ul>
         </div>
     </div>
@@ -365,7 +340,6 @@ include_once 'product-action.php';
     <?php
     $res_id = isset($_GET['res_id']) ? (int)$_GET['res_id'] : 0;
     if ($res_id > 0) {
-        // Updated query to get restaurant category as well
         $ress = mysqli_query($db,"SELECT r.*, rc.c_name FROM restaurant r 
                                    LEFT JOIN res_category rc ON r.c_id = rc.c_id 
                                    WHERE r.rs_id='$res_id'");
@@ -379,24 +353,21 @@ include_once 'product-action.php';
         <div class="profile p-3 p-md-4 d-flex align-items-center flex-column flex-sm-row text-center text-sm-start">
             <div class="profile-img mb-3 mb-sm-0 me-sm-3">
                 <?php
-                // Updated restaurant image path handling
                 $restaurant_image = '';
-   if (!empty($rows['image'])) {
+                if (!empty($rows['image'])) {
                     if (file_exists('admin/Res_img/'.$rows['image'])) {
                         $restaurant_image = 'admin/Res_img/'.$rows['image'];
                     } else {
-                        // Use SVG fallback instead of missing PNG
-                        $restaurant_image = 'data:image/svg+xml;base64,' . base64_encode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f8f9fa"/><rect x="50" y="50" width="100" height="60" rx="10" fill="#6c757d"/><circle cx="75" cy="80" r="8" fill="#f8f9fa"/><circle cx="125" cy="80" r="8" fill="#f8f9fa"/><rect x="60" y="95" width="80" height="3" fill="#f8f9fa"/><circle cx="100" cy="140" r="20" fill="#6c757d"/><text x="100" y="180" text-anchor="middle" fill="#6c757d" font-family="Arial" font-size="10">Restaurant</text></svg>');
+                        $restaurant_image = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23f8f9fa'/%3E%3Crect x='50' y='50' width='100' height='60' rx='10' fill='%236c757d'/%3E%3Ccircle cx='75' cy='80' r='8' fill='%23f8f9fa'/%3E%3Ccircle cx='125' cy='80' r='8' fill='%23f8f9fa'/%3E%3Crect x='60' y='95' width='80' height='3' fill='%23f8f9fa'/%3E%3Ccircle cx='100' cy='140' r='20' fill='%236c757d'/%3E%3C/svg%3E";
                     }
                 } else {
-                    $restaurant_image = 'data:image/svg+xml;base64,' . base64_encode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f8f9fa"/><rect x="50" y="50" width="100" height="60" rx="10" fill="#6c757d"/><circle cx="75" cy="80" r="8" fill="#f8f9fa"/><circle cx="125" cy="80" r="8" fill="#f8f9fa"/><rect x="60" y="95" width="80" height="3" fill="#f8f9fa"/><circle cx="100" cy="140" r="20" fill="#6c757d"/><text x="100" y="180" text-anchor="middle" fill="#6c757d" font-family="Arial" font-size="10">Restaurant</text></svg>');
+                    $restaurant_image = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23f8f9fa'/%3E%3Crect x='50' y='50' width='100' height='60' rx='10' fill='%236c757d'/%3E%3Ccircle cx='75' cy='80' r='8' fill='%23f8f9fa'/%3E%3Ccircle cx='125' cy='80' r='8' fill='%23f8f9fa'/%3E%3Crect x='60' y='95' width='80' height='3' fill='%23f8f9fa'/%3E%3Ccircle cx='100' cy='140' r='20' fill='%236c757d'/%3E%3C/svg%3E";
                 }
                 ?>
-         <img src="<?php echo htmlspecialchars($restaurant_image); ?>" 
+                <img src="<?php echo htmlspecialchars($restaurant_image); ?>" 
                      class="rounded restaurant-logo" 
                      alt="<?php echo htmlspecialchars($rows['title']); ?> logo"
-                     loading="eager"
-                     onerror="this.src='data:image/svg+xml;base64,<?php echo base64_encode('<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 200\'><rect width=\'200\' height=\'200\' fill=\'#f8f9fa\'/><rect x=\'50\' y=\'50\' width=\'100\' height=\'60\' rx=\'10\' fill=\'#6c757d\'/><text x=\'100\' y=\'180\' text-anchor=\'middle\' fill=\'#6c757d\' font-family=\'Arial\' font-size=\'10\'>Restaurant</text></svg>'); ?>'">
+                     loading="eager">
             </div>
             <div class="profile-desc">
                 <h6><?php echo htmlspecialchars($rows['title']); ?></h6>
@@ -410,7 +381,7 @@ include_once 'product-action.php';
     <?php endif; ?>
 
     <div class="row">
-        <!-- Cart Sidebar - Mobile: Full width, Desktop: 4 columns -->
+        <!-- Cart Sidebar -->
         <div class="col-12 col-lg-4 mb-4 order-2 order-lg-1">
             <div class="widget-cart">
                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -458,7 +429,7 @@ include_once 'product-action.php';
             </div>
         </div>
 
-        <!-- Menu Items - Mobile: Full width, Desktop: 8 columns -->
+        <!-- Menu Items -->
         <div class="col-12 col-lg-8 order-1 order-lg-2">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h4 class="fw-bold">Our Menu</h4>
@@ -466,7 +437,6 @@ include_once 'product-action.php';
                     <small class="text-muted">
                         <i class="fas fa-utensils me-1"></i>
                         <?php 
-                        // Get dish count
                         if ($res_id > 0) {
                             $count_stmt = $db->prepare("SELECT COUNT(*) as dish_count FROM dishes WHERE rs_id=?");
                             $count_stmt->bind_param("i", $res_id);
@@ -495,31 +465,26 @@ include_once 'product-action.php';
                         while($product = $products->fetch_assoc()) {
                             $counter++;
                             
-                            // Updated image path handling for dishes
+                            // IMAGE PATH HANDLING - SIMPLIFIED AND FIXED
                             $dish_image = '';
                             if (!empty($product['img'])) {
-                                // Try multiple possible paths for dish images
-                                $possible_paths = [
-                                    'admin/Res_img/dishes/'.$product['img'],
-                                    'admin/Res_img/'.$product['img'],
-                                    'images/dishes/'.$product['img'],
-                                    'images/'.$product['img']
-                                ];
-                                
-                                foreach ($possible_paths as $path) {
-                                    if (file_exists($path)) {
-                                        $dish_image = $path;
-                                        break;
-                                    }
+                                // Primary path - most common location
+                                if (file_exists('admin/Res_img/dishes/'.$product['img'])) {
+                                    $dish_image = 'admin/Res_img/dishes/'.$product['img'];
+                                } 
+                                // Secondary path
+                                elseif (file_exists('admin/Res_img/'.$product['img'])) {
+                                    $dish_image = 'admin/Res_img/'.$product['img'];
                                 }
-                                
-               // If no image found, use SVG fallback
-                                if (empty($dish_image)) {
-                                    $dish_image = 'data:image/svg+xml;base64,' . base64_encode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect width="300" height="200" fill="#f8f9fa"/><circle cx="150" cy="80" r="25" fill="#6c757d"/><path d="M150 120 L130 140 L170 140 Z" fill="#6c757d"/><rect x="145" y="140" width="10" height="30" fill="#6c757d"/><text x="150" y="190" text-anchor="middle" fill="#6c757d" font-family="Arial" font-size="12">No Image</text></svg>');
+                                // Tertiary path
+                                elseif (file_exists('images/dishes/'.$product['img'])) {
+                                    $dish_image = 'images/dishes/'.$product['img'];
                                 }
-                            } else {
-                                // Use SVG fallback instead of missing PNG
-                                $dish_image = 'data:image/svg+xml;base64,' . base64_encode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect width="300" height="200" fill="#f8f9fa"/><circle cx="150" cy="80" r="25" fill="#6c757d"/><path d="M150 120 L130 140 L170 140 Z" fill="#6c757d"/><rect x="145" y="140" width="10" height="30" fill="#6c757d"/><text x="150" y="190" text-anchor="middle" fill="#6c757d" font-family="Arial" font-size="12">No Image</text></svg>');
+                            }
+                            
+                            // If no image found, use empty string (will use placeholder)
+                            if (empty($dish_image)) {
+                                $dish_image = '';
                             }
                 ?>
                 <div class="col-12 col-sm-6 col-lg-6 col-xl-4">
@@ -530,13 +495,20 @@ include_once 'product-action.php';
                                 <i class="fas fa-utensils mb-2"></i>
                                 <small>No Image Available</small>
                             </div>
-                            <img src="<?php echo htmlspecialchars($dish_image); ?>" 
-                                 class="card-img-top lazy-image" 
-                                 alt="<?php echo htmlspecialchars($product['title']); ?>"
-                                 loading="lazy"
-                                 data-counter="<?php echo $counter; ?>"
-                                 onload="imageLoaded(this, 'skeleton-<?php echo $counter; ?>', 'image-container-<?php echo $counter; ?>')"
-                                 onerror="imageError(this, 'skeleton-<?php echo $counter; ?>', 'dish', <?php echo $counter; ?>)">
+                            <?php if (!empty($dish_image)): ?>
+                                <img src="<?php echo htmlspecialchars($dish_image); ?>" 
+                                     class="card-img-top lazy-image" 
+                                     alt="<?php echo htmlspecialchars($product['title']); ?>"
+                                     loading="lazy"
+                                     data-counter="<?php echo $counter; ?>"
+                                     onload="imageLoaded(this, 'skeleton-<?php echo $counter; ?>', 'image-container-<?php echo $counter; ?>')"
+                                     onerror="imageError(this, 'skeleton-<?php echo $counter; ?>', 'dish', <?php echo $counter; ?>)">
+                            <?php else: ?>
+                                <div id="placeholder-<?php echo $counter; ?>" class="image-placeholder" style="display: flex;">
+                                    <i class="fas fa-utensils mb-2"></i>
+                                    <small>No Image</small>
+                                </div>
+                            <?php endif; ?>
                         </div>
                         <div class="card-body d-flex flex-column p-3">
                             <h6 class="card-title mb-2 fw-bold"><?php echo htmlspecialchars($product['title']); ?></h6>
@@ -604,13 +576,31 @@ function imageLoaded(img, skeletonId, containerId) {
     }
 }
 
-// Handle image errors with responsive fallbacks
+// Create SVG fallback with proper URL encoding
+function createFallbackSVG(type) {
+    if (type === 'dish') {
+        return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23f8f9fa'/%3E%3Ccircle cx='150' cy='80' r='25' fill='%236c757d'/%3E%3Cpath d='M150 120 L130 140 L170 140 Z' fill='%236c757d'/%3E%3Crect x='145' y='140' width='10' height='30' fill='%236c757d'/%3E%3Ctext x='150' y='190' text-anchor='middle' fill='%236c757d' font-family='Arial' font-size='12'%3ENo Image%3C/text%3E%3C/svg%3E";
+    }
+    return '';
+}
+
+// Enhanced image error handling
 function imageError(img, skeletonId, type, counter) {
     const skeleton = document.getElementById(skeletonId);
     if (skeleton) {
         skeleton.style.display = 'none';
     }
     
+    // Set fallback SVG
+    const fallbackSVG = createFallbackSVG(type);
+    if (fallbackSVG) {
+        img.src = fallbackSVG;
+        img.style.display = 'block';
+        img.classList.add('loaded');
+        return;
+    }
+    
+    // Show placeholder if SVG fails
     if (type === 'dish' && counter) {
         img.style.display = 'none';
         const placeholder = document.getElementById('placeholder-' + counter);
@@ -635,10 +625,9 @@ function adjustImageLoadingForScreenSize() {
     const screenSize = getScreenSize();
     const images = document.querySelectorAll('img[loading="lazy"]');
     
-    // On mobile, load fewer images initially to save bandwidth
     if (screenSize === 'xs' || screenSize === 'sm') {
         images.forEach((img, index) => {
-            if (index > 4) { // Only load first 4 images on mobile
+            if (index > 4) {
                 img.loading = 'lazy';
             }
         });
@@ -647,46 +636,21 @@ function adjustImageLoadingForScreenSize() {
 
 // Enhanced DOM content loaded handler
 document.addEventListener('DOMContentLoaded', function() {
-    // Adjust loading strategy based on screen size
     adjustImageLoadingForScreenSize();
     
-    // Enhanced Intersection Observer with responsive thresholds
-    if ('IntersectionObserver' in window) {
-        const screenSize = getScreenSize();
-        let rootMargin = '50px 0px';
-        let threshold = 0.01;
-        
-        // Adjust loading trigger based on screen size
-        if (screenSize === 'xs' || screenSize === 'sm') {
-            rootMargin = '30px 0px'; // Smaller margin on mobile
-            threshold = 0.1; // Higher threshold on mobile
-        }
-        
-        const imageObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const img = entry.target;
-                    
-                    // Start loading the image
-                    if (img.dataset.src) {
-                        img.src = img.dataset.src;
-                        img.removeAttribute('data-src');
-                    }
-                    
-                    imageObserver.unobserve(img);
-                }
-            });
-        }, {
-            rootMargin: rootMargin,
-            threshold: threshold
-        });
-
-        // Observe all lazy images
-        document.querySelectorAll('img[loading="lazy"]').forEach(img => {
-            imageObserver.observe(img);
-        });
-    }
-
+    // Responsive cart behavior
+    handleResponsiveCart();
+    
+    // Handle window resize
+    let resizeTimeout;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(function() {
+            adjustImageLoadingForScreenSize();
+            handleResponsiveCart();
+        }, 250);
+    });
+    
     // Handle already loaded images
     const allImages = document.querySelectorAll('img');
     allImages.forEach(img => {
@@ -701,19 +665,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
     });
-
-    // Responsive cart behavior
-    handleResponsiveCart();
-    
-    // Handle window resize
-    let resizeTimeout;
-    window.addEventListener('resize', function() {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(function() {
-            adjustImageLoadingForScreenSize();
-            handleResponsiveCart();
-        }, 250);
-    });
 });
 
 // Handle responsive cart behavior
@@ -723,11 +674,9 @@ function handleResponsiveCart() {
     
     if (cart) {
         if (screenSize === 'xs' || screenSize === 'sm') {
-            // Make cart non-sticky on mobile
             cart.style.position = 'static';
             cart.style.top = 'auto';
         } else if (screenSize === 'lg' || screenSize === 'xl') {
-            // Make cart sticky on desktop
             cart.style.position = 'sticky';
             cart.style.top = '100px';
         }
@@ -736,7 +685,6 @@ function handleResponsiveCart() {
 
 // Mobile-specific optimizations
 if ('ontouchstart' in window) {
-    // Reduce hover effects on touch devices
     document.querySelectorAll('.food-card').forEach(card => {
         card.style.transform = 'none';
         card.addEventListener('touchstart', function() {
@@ -748,7 +696,7 @@ if ('ontouchstart' in window) {
     });
 }
 
-// Add quantity controls with better UX
+// Add quantity controls validation
 document.querySelectorAll('input[type="number"]').forEach(input => {
     input.addEventListener('change', function() {
         if (this.value < 1) this.value = 1;
@@ -770,72 +718,7 @@ document.querySelectorAll('form').forEach(form => {
         }
     });
 });
-<script>
-// Enhanced image error handling with better SVG fallbacks
-function imageError(img, skeletonId, type, counter) {
-    const skeleton = document.getElementById(skeletonId);
-    if (skeleton) {
-        skeleton.style.display = 'none';
-    }
-    
-    // Create better SVG fallback based on type
-    let fallbackSVG = '';
-    
-    if (type === 'dish') {
-        fallbackSVG = "data:image/svg+xml;base64," + btoa(`
-            <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'>
-                <defs>
-                    <linearGradient id='bg' x1='0%' y1='0%' x2='100%' y2='100%'>
-                        <stop offset='0%' style='stop-color:#f8f9fa;stop-opacity:1' />
-                        <stop offset='100%' style='stop-color:#e9ecef;stop-opacity:1' />
-                    </linearGradient>
-                </defs>
-                <rect width='300' height='200' fill='url(#bg)'/>
-                <circle cx='150' cy='80' r='25' fill='#6c757d'/>
-                <path d='M150 120 L130 140 L170 140 Z' fill='#6c757d'/>
-                <rect x='145' y='140' width='10' height='30' fill='#6c757d'/>
-                <text x='150' y='190' text-anchor='middle' fill='#6c757d' font-family='Arial, sans-serif' font-size='12'>Food Item</text>
-            </svg>
-        `);
-    } else if (type === 'restaurant') {
-        fallbackSVG = "data:image/svg+xml;base64," + btoa(`
-            <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'>
-                <defs>
-                    <linearGradient id='bg' x1='0%' y1='0%' x2='100%' y2='100%'>
-                        <stop offset='0%' style='stop-color:#f8f9fa;stop-opacity:1' />
-                        <stop offset='100%' style='stop-color:#e9ecef;stop-opacity:1' />
-                    </linearGradient>
-                </defs>
-                <rect width='200' height='200' fill='url(#bg)'/>
-                <rect x='50' y='50' width='100' height='60' rx='10' fill='#6c757d'/>
-                <circle cx='75' cy='80' r='8' fill='#f8f9fa'/>
-                <circle cx='125' cy='80' r='8' fill='#f8f9fa'/>
-                <rect x='60' y='95' width='80' height='3' fill='#f8f9fa'/>
-                <circle cx='100' cy='140' r='20' fill='#6c757d'/>
-                <text x='100' y='180' text-anchor='middle' fill='#6c757d' font-family='Arial, sans-serif' font-size='10'>Restaurant</text>
-            </svg>
-        `);
-    }
-    
-    if (fallbackSVG) {
-        img.src = fallbackSVG;
-        img.style.display = 'block';
-        img.classList.add('loaded');
-        return;
-    }
-    
-    // Fallback to placeholder div if SVG fails
-    if (type === 'dish' && counter) {
-        img.style.display = 'none';
-        const placeholder = document.getElementById('placeholder-' + counter);
-        if (placeholder) {
-            placeholder.style.display = 'flex';
-            placeholder.innerHTML = `
-                <div style="font-size: 2rem; margin-bottom: 8px;">🍽️</div>
-                <small>Food Image</small>
-                <small style="color: #adb5bd;">Not Available</small>
-            `;
-        }
-    }
-}
 </script>
+
+</body>
+</html>

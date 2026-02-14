@@ -150,7 +150,7 @@ h1, h4 {
 <div class="d-flex align-items-center">
 <span class="navbar-text text-white me-2">Welcome too--> </span>
 <a class="navbar-brand" href="index.php">
-<img class="img-fluid rounded" src="images/logo.png" alt="Logo" style="width: 60px;">
+<img class="img-fluid rounded" src="<?php echo htmlspecialchars(asset_path('images/logo.jpg')); ?>" alt="Logo" style="width: 60px;">
 </a>
 </div>
 

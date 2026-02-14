@@ -149,7 +149,7 @@ font-weight: bold;
     <span class="navbar-text text-white ms-3 me-4">Hii GUYS ENJOY :)</span>
     <div class="container">
         <a class="navbar-brand" href="index.php">
-            <img class="img-fluid rounded" src="images/logo.png" alt="Logo" style="width: 60px;">
+            <img class="img-fluid rounded" src="<?php echo htmlspecialchars(asset_path('images/logo.jpg')); ?>" alt="Logo" style="width: 60px;">
         </a>
         <!-- Toggler button -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarCollapse" aria-controls="mainNavbarCollapse" aria-expanded="false" aria-label="Toggle navigation">

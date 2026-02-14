@@ -67,33 +67,7 @@ exit();
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 <link href="css/style.css" rel="stylesheet">
 <link href="css/header-fix.css" rel="stylesheet">
-<style>
-body {
-background-color: #f8f9fa;
-}
-.registration-form {
-background: #ffffff;
-padding: 30px;
-border-radius: 8px;
-box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-.registration-form h2 {
-margin-bottom: 20px;
-font-weight: 600;
-color: #333;
-}
-.form-control {
-border-radius: 5px;
-}
-.btn.theme-btn {
-background-color: #764ba2;
-color: #fff;
-border-radius: 5px;
-}
-.btn.theme-btn:hover {
-background-color: #5a3e8c;
-}
-</style>
+
 </head>
 
 <body>
@@ -104,7 +78,7 @@ background-color: #5a3e8c;
 <div class="d-flex align-items-center">
 <span class="navbar-text text-white me-2">Welcome too--></span>
 <a class="navbar-brand" href="index.php">
-<img class="img-fluid rounded" src="images/logo.png" alt="Logo" style="width: 60px;">
+			<img class="img-fluid rounded" src="<?php echo htmlspecialchars(asset_path('images/logo.jpg')); ?>" alt="Logo" style="width: 60px;">
 </a>
 </div>
 
@@ -143,63 +117,68 @@ echo '
 <div class="page-wrapper">
 <div class="container">
 <section class="contact-page inner-page">
-<div class="row justify-content-center">
-<div class="col-md-8">
-<div class="registration-form">
-<h2>Create an Account</h2>
+<div class="container ">
+<div class="row ">
+<div class="col-md-12">
+<div class="widget">
+<div class="widget-body">
+
 <form action="" method="post">
 <div class="row">
 <div class="form-group col-sm-12">
-<label for="username">User  Name</label>
-<input class="form-control" type="text" name="username" id="username" required>
+<label for="exampleInputEmail1">User-Name</label>
+<input class="form-control" type="text" name="username" id="example-text-input">
 </div>
 <div class="form-group col-sm-6">
-<label for="firstname">First Name</label>
-<input class="form-control" type="text" name="firstname" id="firstname" required>
+<label for="exampleInputEmail1">First Name</label>
+<input class="form-control" type="text" name="firstname" id="example-text-input">
 </div>
 <div class="form-group col-sm-6">
-<label for="lastname">Last Name</label>
-<input class="form-control" type="text" name="lastname" id="lastname" required>
+<label for="exampleInputEmail1">Last Name</label>
+<input class="form-control" type="text" name="lastname" id="example-text-input-2">
 </div>
 <div class="form-group col-sm-6">
-<label for="email">Email Address</label>
-<input type="email" class="form-control" name="email" id="email" required>
+<label for="exampleInputEmail1">Email Address</label>
+<input type="text" class="form-control" name="email" id="exampleInputEmail1" aria-describedby="emailHelp">
 </div>
 <div class="form-group col-sm-6">
-<label for="phone">Phone Number</label>
-<input class="form-control" type="tel" name="phone" id="phone" required>
+<label for="exampleInputEmail1">Phone number</label>
+<input class="form-control" type="text" name="phone" id="example-tel-input-3">
 </div>
 <div class="form-group col-sm-6">
-<label for="password">Password</label>
-<input type="password" class="form-control" name="password" id="password" required>
+<label for="exampleInputPassword1">Password</label>
+<input type="password" class="form-control" name="password" id="exampleInputPassword1">
 </div>
 <div class="form-group col-sm-6">
-<label for="cpassword">Confirm Password</label>
-<input type="password" class="form-control" name="cpassword" id="cpassword" required>
+<label for="exampleInputPassword1">Confirm password</label>
+<input type="password" class="form-control" name="cpassword" id="exampleInputPassword2">
 </div>
 <div class="form-group col-sm-12">
-<label for="address">Delivery Address</label>
-<textarea class="form-control" id="address" name="address" rows="3" required></textarea>
+<label for="exampleTextarea">Delivery Address</label>
+<textarea class="form-control" id="exampleTextarea" name="address" rows="3"></textarea>
 </div>
+
 </div>
 
 <div class="row">
-<div class="col-sm-12 text-center">
-<input type="submit" value="Register" name="submit" class="btn theme-btn">
+<div class="col-sm-4">
+<p> <input type="submit" value="Register" name="submit" class="btn theme-btn"> </p>
 </div>
 </div>
 </form>
+
+</div>
+</div>
 </div>
 </div>
 </div>
 </section>
 
-<?php include "include/footer.php"; ?>
-</div>
+<?php include "include/footer.php" ?>
+
 </div>
 
 <script src="js/jquery.min.js"></script>
 <script src="js/bootstrap.min.js"></script>
-</div>
 </body>
 </html>

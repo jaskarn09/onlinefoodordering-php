@@ -1,190 +1,462 @@
-<!DOCTYPE html>
-<html lang="en">
 <?php
-include("../connection/connect.php");
-error_reporting(0);
+/**
+ * Online Food Ordering System - All Menu Listing
+ * Beautiful, secure menu/dish listing interface with modern design
+ */
+
+ob_start();
 session_start();
+require_once("../connection/connect.php");
+
+// ==============================================
+// SECURITY FUNCTIONS
+// ==============================================
+
+function requireAdminLogin() {
+    if (empty($_SESSION['adm_id'])) {
+        header('Location: index.php');
+        exit();
+    }
+}
+
+function logError($message) {
+    error_log('[Menu Listing] ' . $message);
+}
+
+function e($str) {
+    return htmlspecialchars((string)$str, ENT_QUOTES, 'UTF-8');
+}
+
+// ==============================================
+// MAIN LOGIC
+// ==============================================
+
+requireAdminLogin();
+
+// Fetch all dishes with restaurant information
+$stmt = mysqli_prepare($db, "
+    SELECT d.d_id, d.rs_id, d.title, d.slogan, d.price, d.img, r.title as restaurant_name 
+    FROM dishes d 
+    LEFT JOIN restaurant r ON d.rs_id = r.rs_id 
+    ORDER BY d.d_id DESC
+");
+
+if (!$stmt) {
+    logError("Database prepare error: " . mysqli_error($db));
+    $dishes = [];
+} else {
+    if (!mysqli_stmt_execute($stmt)) {
+        logError("Database execute error: " . mysqli_stmt_error($stmt));
+        $dishes = [];
+    } else {
+        $result = mysqli_stmt_get_result($stmt);
+        $dishes = [];
+        
+        while ($row = mysqli_fetch_array($result, MYSQLI_ASSOC)) {
+            $dishes[] = [
+                'd_id' => htmlspecialchars((string)$row['d_id']),
+                'rs_id' => htmlspecialchars((string)$row['rs_id']),
+                'title' => htmlspecialchars($row['title']),
+                'slogan' => htmlspecialchars($row['slogan']),
+                'price' => htmlspecialchars((string)$row['price']),
+                'img' => htmlspecialchars($row['img']),
+                'restaurant_name' => htmlspecialchars($row['restaurant_name'] ?: 'Unknown')
+            ];
+        }
+    }
+    mysqli_stmt_close($stmt);
+}
+
+// Count statistics
+$stats = [
+    'total' => count($dishes),
+    'by_restaurant' => []
+];
+
+foreach ($dishes as $dish) {
+    $rest = $dish['restaurant_name'];
+    if (!isset($stats['by_restaurant'][$rest])) {
+        $stats['by_restaurant'][$rest] = 0;
+    }
+    $stats['by_restaurant'][$rest]++;
+}
 
 ?>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="">
-<meta name="author" content="">
-<link rel="icon" type="image/png" sizes="16x16" href="images/favicon.png">
-<title>All Menu</title>
-<link href="css/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
-<link href="css/helper.css" rel="stylesheet">
-<link href="css/style.css" rel="stylesheet">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All Menu Items</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="css/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Sora', sans-serif;
+            background: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: fadeInUp 0.5s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .stat-content h3 {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        
+        .stat-content p {
+            margin: 5px 0 0 0;
+            color: #a0aec0;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-header h5 {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .btn-add {
+            padding: 10px 20px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .btn-add:hover {
+            background: #f0f0ff;
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+        
+        .table-responsive {
+            padding: 0;
+            overflow-x: auto;
+        }
+        
+        .table {
+            margin: 0;
+            font-size: 14px;
+        }
+        
+        .table thead th {
+            background: #f8f9fa;
+            color: #2d3748;
+            font-weight: 600;
+            border: none;
+            padding: 18px 20px;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .table tbody td {
+            padding: 16px 20px;
+            vertical-align: middle;
+            border: none;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .dish-image {
+            width: 100px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-sm {
+            width: 35px;
+            height: 35px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .btn-edit {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+        
+        .btn-edit:hover {
+            background: #388e3c;
+            color: white;
+        }
+        
+        .btn-delete {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+        
+        .btn-delete:hover {
+            background: #d32f2f;
+            color: white;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #a0aec0;
+        }
+        
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+        
+        .price-badge {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        
+        .container {
+            max-width: 1200px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .table {
+                font-size: 12px;
+            }
+            
+            .table thead th,
+            .table tbody td {
+                padding: 12px 10px;
+            }
+            
+            .dish-image {
+                width: 70px;
+                height: 60px;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
 </head>
-<body class="fix-header fix-sidebar">
-
-<div class="preloader">
-<svg class="circular" viewBox="25 25 50 50">
-<circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="2" stroke-miterlimit="10" />
-</svg>
-</div>
-
-<div id="main-wrapper">
-
-<div class="header">
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <span class="navbar-text text-white ms-3 me-4">Hii GUYS ENJOY :)</span>
-    <div class="container">
-        <a class="navbar-brand" href="index.php">
-            <img class="img-fluid rounded" src="images/logo.png" alt="Logo" style="width: 60px;">
-        </a>
-
-        <!-- Toggler button -->
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarCollapse" aria-controls="mainNavbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <!-- Navbar links -->
-        <div class="collapse navbar-collapse justify-content-end" id="mainNavbarCollapse">
-            <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.php">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="restaurants.php">Restaurants</a>
-                </li>
-
-                <?php
-                if (empty($_SESSION["user_id"])) { 
-                    echo '
-                    <li class="nav-item"><a class="nav-link" href="login.php">Login</a></li>
-                    <li class="nav-item"><a class="nav-link" href="registration.php">Register</a></li>';
-                } else {
-                    echo '
-                    <li class="nav-item"><a class="nav-link" href="your_orders.php">My Orders</a></li>
-                    <li class="nav-item"><a class="nav-link" href="logout.php">Logout</a></li>';
-                }
-                ?>
-            </ul>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1><i class="fas fa-utensils"></i> All Menu Items</h1>
         </div>
     </div>
-</nav>
-</div>
-<div class="left-sidebar">
-
-<div class="scroll-sidebar">
-
-<nav class="sidebar-nav">
-<ul id="sidebarnav">
-<li class="nav-devider"></li>
-<li class="nav-label">Home</li>
-<li> <a href="dashboard.php"><i class="fa fa-tachometer"></i><span>Dashboard</span></a></li>
-<li class="nav-label">Log</li>
-<li> <a href="all_users.php"> <span><i class="fa fa-user f-s-20 "></i></span><span>Users</span></a></li>
-<li> <a class="has-arrow  " href="#" aria-expanded="false"><i class="fa fa-archive f-s-20 color-warning"></i><span class="hide-menu">Restaurant</span></a>
-<ul aria-expanded="false" class="collapse">
-<li><a href="all_restaurant.php">All Restaurants</a></li>
-<li><a href="add_category.php">Add Category</a></li>
-<li><a href="add_restaurant.php">Add Restaurant</a></li>
-
-</ul>
-</li>
-<li> <a class="has-arrow  " href="#" aria-expanded="false"><i class="fa fa-cutlery" aria-hidden="true"></i><span class="hide-menu">Menu</span></a>
-<ul aria-expanded="false" class="collapse">
-<li><a href="all_menu.php">All Menues</a></li>
-<li><a href="add_menu.php">Add Menu</a></li>
-</ul>
-</li>
-<li> <a href="all_orders.php"><i class="fa fa-shopping-cart" aria-hidden="true"></i><span>Orders</span></a></li>
-
-</ul>
-</nav>
-
-</div>
-
-</div>
-
-<div class="page-wrapper">
-<div style="padding-top: 10px;">
-<marquee onMouseOver="this.stop()" onMouseOut="this.start()"> <a href="https://www.youtube.com/@codecampbdofficial">Code Camp BD</a> is the sole owner of this script. It is not suitable for personal use. And releasing it in demo version. Besides, it is being provided for free only from <a href="https://www.youtube.com/@codecampbdofficial">Code Camp BD</a>. For any of your problems contact us on <a href="https://www.youtube.com/@codecampbdofficial">Code Camp BD</a> facebook group / page or message <a href="https://www.facebook.com/dev.mhrony">MH RONY</a> on facebook. Thanks for staying with <a href="https://www.youtube.com/@codecampbdofficial">Code Camp BD</a>.</marquee>
-</div>
-<div class="container-fluid">
-
-<div class="row">
-<div class="col-12">
-<div class="col-lg-12">
-<div class="card card-outline-primary">
-<div class="card-header">
-<h4 class="m-b-0 text-white">All Menu</h4>
-</div>
-<div class="table-responsive m-t-40">
-<table id="example23" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%">
-<thead class="thead-dark">
-<tr>
-<th>Restaurant</th>
-<th>Dish</th>
-<th>Description</th>
-<th>Price</th>
-<th>Image</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody>
-<?php
-$sql="SELECT * FROM dishes order by d_id desc";
-$query=mysqli_query($db,$sql);
-
-if(!mysqli_num_rows($query) > 0 )
-{
-echo '<td colspan="11"><center>No Menu</center></td>';
-}
-else
-{				
-while($rows=mysqli_fetch_array($query))
-{
-$mql="select * from restaurant where rs_id='".$rows['rs_id']."'";
-$newquery=mysqli_query($db,$mql);
-$fetch=mysqli_fetch_array($newquery);
-
-echo '<tr><td>'.$fetch['title'].'</td>
-
-<td>'.$rows['title'].'</td>
-<td>'.$rows['slogan'].'</td>
-<td>$'.$rows['price'].'</td>
-
-<td><div class="col-md-3 col-lg-8 m-b-10">
-<center><img src="Res_img/dishes/'.$rows['img'].'" class="img-responsive  radius" style="max-height:100px;max-width:150px;" /></center>
-</div></td>
-<td><a href="delete_menu.php?menu_del='.$rows['d_id'].'" class="btn btn-danger btn-flat btn-addon btn-xs m-b-10"><i class="fa fa-trash-o" style="font-size:16px"></i></a> 
-<a href="update_menu.php?menu_upd='.$rows['d_id'].'" class="btn btn-info btn-flat btn-addon btn-sm m-b-10 m-l-5"><i class="fa fa-edit"></i></a>
-</td></tr>';
-}}?>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<?php  include "include/footer.php"?>
-</div>
-</div>
-<script src="js/lib/jquery/jquery.min.js"></script>
-<script src="js/lib/bootstrap/js/popper.min.js"></script>
-<script src="js/lib/bootstrap/js/bootstrap.min.js"></script>
-<script src="js/jquery.slimscroll.js"></script>
-<script src="js/sidebarmenu.js"></script>
-<script src="js/lib/sticky-kit-master/dist/sticky-kit.min.js"></script>
-<script src="js/custom.min.js"></script>
-<script src="js/lib/datatables/datatables.min.js"></script>
-<script src="js/lib/datatables/cdn.datatables.net/buttons/1.2.2/js/dataTables.buttons.min.js"></script>
-<script src="js/lib/datatables/cdn.datatables.net/buttons/1.2.2/js/buttons.flash.min.js"></script>
-<script src="js/lib/datatables/cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
-<script src="js/lib/datatables/cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
-<script src="js/lib/datatables/cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
-<script src="js/lib/datatables/cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
-<script src="js/lib/datatables/datatables-init.js"></script>
+    
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="stat-content">
+                    <h3><?php echo $stats['total']; ?></h3>
+                    <p>Total Dishes</p>
+                </div>
+            </div>
+            
+            <?php foreach (array_slice($stats['by_restaurant'], 0, 3) as $restaurant => $count): ?>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3><?php echo $count; ?></h3>
+                        <p><?php echo e($restaurant); ?></p>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-table"></i> All Dishes</h5>
+                <a href="add_menu.php?action=add" class="btn-add">
+                    <i class="fas fa-plus"></i> Add New Dish
+                </a>
+            </div>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Restaurant</th>
+                            <th>Dish Name</th>
+                            <th>Description</th>
+                            <th>Price</th>
+                            <th>Image</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if (empty($dishes)): ?>
+                            <tr>
+                                <td colspan="6">
+                                    <div class="empty-state">
+                                        <div><i class="fas fa-inbox"></i></div>
+                                        <p>No dishes found</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php else: ?>
+                            <?php foreach ($dishes as $dish): ?>
+                                <tr>
+                                    <td><strong><?php echo $dish['restaurant_name']; ?></strong></td>
+                                    <td><?php echo $dish['title']; ?></td>
+                                    <td><?php echo $dish['slogan']; ?></td>
+                                    <td><span class="price-badge">₹<?php echo $dish['price']; ?></span></td>
+                                    <td>
+                                        <img src="Res_img/dishes/<?php echo $dish['img']; ?>" alt="<?php echo $dish['title']; ?>" class="dish-image">
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <a href="add_menu.php?action=update&dish_id=<?php echo $dish['d_id']; ?>" class="btn-sm btn-edit" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="add_menu.php?action=delete&dish_id=<?php echo $dish['d_id']; ?>" class="btn-sm btn-delete" title="Delete" onclick="return confirm('Are you sure?');">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/lib/jquery/jquery.min.js"></script>
+    <script src="js/lib/bootstrap/js/bootstrap.min.js"></script>
 </body>
 </html>
+<?php
+ob_end_flush();
+?>

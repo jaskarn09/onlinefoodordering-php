@@ -1,1 +1,1 @@
- <footer class="footer" style="text-align: center;">Code Camp BD © 2023 - Online Food Ordering System Developer - <a href="https://www.facebook.com/dev.mhrony">MH RONY</a> </footer>
+ <footer class="footer" style="text-align: center;">Hello © 2025 - Online Food Ordering System  - <a href="https://github.com/jaskarn09/onlinefoodordering-php">Jaskaran Singh</a> </footer>
